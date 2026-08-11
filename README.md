@@ -1,4 +1,4 @@
-# 🛡️ Edge-Optimized Intelligent Security System
+# Edge-Optimized Intelligent Security System
 
 ![System Demo](demo.gif)
 
@@ -31,15 +31,15 @@ This system flips the model. Instead of recording everything, it **watches intel
 
 Disk I/O is the #1 killer of real-time pipelines. Writing a JPEG to disk can take 15-30ms — enough to drop frames at 30 FPS. The `AsyncLogger` solves this with a **`queue.Queue` + `threading.Thread`** producer-consumer architecture. The main camera loop pushes tasks into the queue in **< 1ms** and never waits for the hard drive.
 
-### 🎞️ Rolling Video Buffer (Circular RAM Buffer)
+### Rolling Video Buffer (Circular RAM Buffer)
 
 Pre-event context is critical for security footage ("*what happened 5 seconds before the alarm?*"). The `VideoBuffer` uses a `collections.deque` with a fixed `maxlen` to maintain a **5-second rolling window** of raw frames entirely in RAM — zero disk writes until an event fires.
 
-### 🎯 Temporal FPS Calibration
+### Temporal FPS Calibration
 
 Recorded clips can play back at the wrong speed if the encoding FPS doesn't match reality. The main loop calculates **actual throughput** every 30 frames and passes this calibrated FPS value to `VideoBuffer.save_event_clip()`, ensuring playback speed is always 1:1 regardless of CPU load.
 
-### 📐 Spatial Geometry Engine
+### Spatial Geometry Engine
 
 Instead of simple bounding-box center-point checks (which miss partial intrusions), the system converts YOLO `[x1, y1, x2, y2]` boxes into **Shapely rectangles** and performs `intersects()` against the restricted polygon. This catches edge cases where a person's body partially overlaps the zone boundary.
 
@@ -164,5 +164,5 @@ spatial_logic = ZoneIntrusionLogic(zone_coordinates=zone_points, threshold_ms=50
 ---
 
 <p align="center">
-  Built with 🧠 YOLOv8 · 📐 Shapely · 🎥 OpenCV
+  Built with YOLOv8 · Shapely · OpenCV
 </p>
