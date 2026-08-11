@@ -27,7 +27,7 @@ This system flips the model. Instead of recording everything, it **watches intel
 
 ## 2. Key Architectural Decisions
 
-### ⚡ Asynchronous Threading (Producer-Consumer Pattern)
+### Asynchronous Threading (Producer-Consumer Pattern)
 
 Disk I/O is the #1 killer of real-time pipelines. Writing a JPEG to disk can take 15-30ms — enough to drop frames at 30 FPS. The `AsyncLogger` solves this with a **`queue.Queue` + `threading.Thread`** producer-consumer architecture. The main camera loop pushes tasks into the queue in **< 1ms** and never waits for the hard drive.
 
